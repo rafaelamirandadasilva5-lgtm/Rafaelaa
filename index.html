@@ -9,112 +9,59 @@
 
 <style>
 *{box-sizing:border-box}
-body{
-    margin:0;
-    font-family:Poppins,sans-serif;
-    background:#f7efe6;
-}
+body{margin:0;font-family:Poppins,sans-serif;background:#f7efe6}
 
-/* TOPO */
-.header{
-    background:#f7efe6;
-    padding:14px;
-    text-align:center;
-    font-weight:700;
-    font-size:24px;
-}
+/* HEADER */
+.header{text-align:center;padding:14px;font-size:24px;font-weight:700}
 .header span{color:#ff8c3a}
 
-/* PERFIL */
-.card{
-    background:#fff;
-    margin:10px;
-    border-radius:18px;
-    overflow:hidden;
-}
+/* CARD */
+.card{background:#fff;margin:10px;border-radius:18px;overflow:hidden}
 .cover{
     height:210px;
     background:url('capa.jpg') center/cover no-repeat;
+    cursor:pointer;
 }
-.info{
-    padding:15px;
-    position:relative;
-}
+.info{padding:15px;position:relative}
 .avatar{
-    width:90px;
-    height:90px;
-    border-radius:50%;
+    width:90px;height:90px;border-radius:50%;
     border:4px solid #fff;
-    position:absolute;
-    top:-45px;
+    position:absolute;top:-45px;
+    cursor:pointer;
 }
-.name{
-    margin-top:55px;
-    font-weight:700;
-    font-size:20px;
-}
+.name{margin-top:55px;font-weight:700;font-size:20px}
 .user{color:#777}
 
-/* ASSINATURAS */
-.section{
-    background:#fff;
-    margin:10px;
-    padding:15px;
-    border-radius:18px;
-}
+/* BOTÕES */
+.section{background:#fff;margin:10px;padding:15px;border-radius:18px}
 .btn{
     background:linear-gradient(90deg,#ff9a4d,#ffb37a);
     border-radius:30px;
     padding:15px;
-    margin-bottom:10px;
     display:flex;
     justify-content:space-between;
     font-weight:600;
+    margin-bottom:10px;
     cursor:pointer;
 }
 
 /* TABS */
-.tabs{
-    display:flex;
-    margin:10px;
-    background:#fff;
-    border-radius:18px;
-}
-.tab{
-    flex:1;
-    text-align:center;
-    padding:12px;
-    font-weight:600;
-    cursor:pointer;
-}
-.tab.active{
-    color:#ff8c3a;
-    border-bottom:3px solid #ff8c3a;
-}
+.tabs{display:flex;margin:10px;background:#fff;border-radius:18px}
+.tab{flex:1;text-align:center;padding:12px;font-weight:600;cursor:pointer}
+.tab.active{color:#ff8c3a;border-bottom:3px solid #ff8c3a}
 
-/* GRID DE POSTS */
-.feed{
-    margin:10px;
-}
-.grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:10px;
-}
+/* POSTS */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px}
 .post{
     background:#f3eadf;
-    border-radius:16px;
     height:180px;
+    border-radius:16px;
     position:relative;
     display:flex;
-    flex-direction:column;
     justify-content:center;
     align-items:center;
 }
-.lock{
-    font-size:36px;
-    color:#aaa;
-}
+.lock{font-size:36px;color:#aaa}
 .actions{
     position:absolute;
     bottom:10px;
@@ -125,6 +72,31 @@ body{
     font-size:18px;
 }
 .hidden{display:none}
+
+/* MODAL */
+.modal{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+.modal img{
+    max-width:95%;
+    max-height:95%;
+    border-radius:12px;
+}
+.close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:30px;
+    color:#fff;
+    cursor:pointer;
+}
 </style>
 </head>
 
@@ -133,9 +105,9 @@ body{
 <div class="header">privacy<span>.</span></div>
 
 <div class="card">
-    <div class="cover"></div>
+    <div class="cover" onclick="openModal('capa.jpg')"></div>
     <div class="info">
-        <img src="perfil.jpg" class="avatar">
+        <img src="perfil.jpg" class="avatar" onclick="openModal('perfil.jpg')">
         <div class="name">Rafaela</div>
         <div class="user">@rafaela.vip</div>
     </div>
@@ -150,10 +122,10 @@ body{
 <div class="section">
     <strong>Promoções</strong><br><br>
     <div class="btn" onclick="location.href='https://pay.kiwify.com.br/paxxxBb'">
-        <span>6 meses (10% off)</span><span>R$ 59,90</span>
+        <span>6 meses</span><span>R$ 59,90</span>
     </div>
     <div class="btn" onclick="location.href='https://pay.kiwify.com.br/t3dA5nK'">
-        <span>12 meses (10% off)</span><span>R$ 70,00</span>
+        <span>12 meses</span><span>R$ 70,00</span>
     </div>
 </div>
 
@@ -162,30 +134,45 @@ body{
     <div class="tab" onclick="switchTab('media',this)">🎬 Mídias</div>
 </div>
 
-<div class="feed">
-    <div id="posts" class="grid">
-        <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
-        <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
-        <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
-        <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
-    </div>
+<div id="posts" class="grid">
+    <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
+    <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
+    <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
+    <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
+</div>
 
-    <div id="media" class="grid hidden">
-        <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
-        <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
-    </div>
+<div id="media" class="grid hidden">
+    <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
+    <div class="post"><div class="lock">🔒</div><div class="actions"></div></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="closeModal()">
+    <span class="close">✕</span>
+    <img id="modalImg">
 </div>
 
 <script>
 function switchTab(id,el){
-    document.querySelectorAll('.grid').forEach(p=>p.classList.add('hidden'));
+    document.querySelectorAll('.grid').forEach(g=>g.classList.add('hidden'));
     document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
     document.getElementById(id).classList.remove('hidden');
     el.classList.add('active');
+}
+
+function openModal(src){
+    document.getElementById('modalImg').src = src;
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal(){
+    document.getElementById('modal').style.display = 'none';
 }
 </script>
 
 </body>
 </html>
+
+
 
 
